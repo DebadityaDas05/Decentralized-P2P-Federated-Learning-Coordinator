@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package coordinator;
+
+option go_package = "github.com/debaditya-das/p2p-fl/pkg/grpc;grpc";
+
+service MLService {
+  // Get current model weights from the Go daemon
+  rpc GetModelWeights(GetWeightsRequest) returns (GetWeightsResponse);
+  
+  // Submit local training updates to the Go daemon
+  rpc SubmitLocalUpdate(SubmitUpdateRequest) returns (SubmitUpdateResponse);
+  
+  // Stream events from the daemon (e.g., when a new round starts)
+  rpc StreamEvents(StreamEventsRequest) returns (stream Event);
+}
+
+message GetWeightsRequest {
+  string client_id = 1;
+}
+
+message GetWeightsResponse {
+  int32 round = 1;
+  repeated float weights = 2;
+}
+
+message SubmitUpdateRequest {
+  string client_id = 1;
+  int32 round = 2;
+  repeated float weights = 3;
+  int64 num_samples = 4;
+}
+
+message SubmitUpdateResponse {
+  bool accepted = 1;
+  string message = 2;
+}
+
+message StreamEventsRequest {
+  string client_id = 1;
+}
+
+message Event {
+  enum EventType {
+    ROUND_START = 0;
+    ROUND_END = 1;
+    TRAINING_COMPLETE = 2;
+  }
+  EventType type = 1;
+  int32 round = 2;
+  string message = 3;
+}

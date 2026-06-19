@@ -1,0 +1,37 @@
+# Binaries and executables
+*.exe
+client.exe
+daemon.exe
+
+# Log files
+*.log
+client1.log
+client1_err.log
+client2.log
+client2_err.log
+client3.log
+client3_err.log
+coordinator.log
+coordinator_err.log
+dashboard.log
+dashboard_err.log
+worker1.log
+worker1_err.log
+worker2.log
+worker2_err.log
+
+# External third-party tools
+protoc/
+
+# Node dependencies and build files
+node_modules/
+dist/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/
